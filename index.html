@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kutuyu Yakala Oyunu</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #dff6ff;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        #bilgi {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        #oyunAlani {
+            width: 700px;
+            height: 450px;
+            max-width: 90%;
+            margin: auto;
+            position: relative;
+            background-color: white;
+            border: 4px solid black;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        #kutu {
+            width: 70px;
+            height: 70px;
+            background-color: red;
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        #baslat {
+            margin-top: 20px;
+            padding: 12px 30px;
+            font-size: 20px;
+            background-color: green;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #baslat:hover {
+            background-color: darkgreen;
+        }
+
+        #mesaj {
+            font-size: 25px;
+            font-weight: bold;
+            color: darkred;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎯 Kutuyu Yakala</h1>
+
+    <div id="bilgi">
+        Puan: <span id="puan">0</span>
+        |
+        Süre: <span id="sure">30</span>
+    </div>
+
+    <div id="oyunAlani">
+        <div id="kutu"></div>
+    </div>
+
+    <button id="baslat">Oyunu Başlat</button>
+
+    <p id="mesaj"></p>
+
+    <script>
+        const kutu = document.getElementById("kutu");
+        const oyunAlani = document.getElementById("oyunAlani");
+        const puanYazisi = document.getElementById("puan");
+        const sureYazisi = document.getElementById("sure");
+        const baslatButonu = document.getElementById("baslat");
+        const mesaj = document.getElementById("mesaj");
+
+        let puan = 0;
+        let sure = 30;
+        let oyunBasladi = false;
+        let zamanlayici;
+
+        kutu.style.display = "none";
+
+        function kutuyuHareketEttir() {
+            const maksimumX = oyunAlani.clientWidth - kutu.clientWidth;
+            const maksimumY = oyunAlani.clientHeight - kutu.clientHeight;
+
+            const yeniX = Math.floor(Math.random() * maksimumX);
+            const yeniY = Math.floor(Math.random() * maksimumY);
+
+            kutu.style.left = yeniX + "px";
+            kutu.style.top = yeniY + "px";
+        }
+
+        kutu.addEventListener("click", function () {
+            if (oyunBasladi === true) {
+                puan++;
+                puanYazisi.textContent = puan;
+
+                kutuyuHareketEttir();
+            }
+        });
+
+        baslatButonu.addEventListener("click", function () {
+            puan = 0;
+            sure = 30;
+            oyunBasladi = true;
+
+            puanYazisi.textContent = puan;
+            sureYazisi.textContent = sure;
+            mesaj.textContent = "";
+
+            kutu.style.display = "block";
+            baslatButonu.disabled = true;
+
+            kutuyuHareketEttir();
+
+            zamanlayici = setInterval(function () {
+                sure--;
+                sureYazisi.textContent = sure;
+
+                if (sure === 0) {
+                    clearInterval(zamanlayici);
+
+                    oyunBasladi = false;
+                    kutu.style.display = "none";
+                    baslatButonu.disabled = false;
+
+                    mesaj.textContent = "Oyun bitti! Puanın: " + puan;
+                }
+            }, 1000);
+        });
+    </script>
+
+</body>
+</html>
